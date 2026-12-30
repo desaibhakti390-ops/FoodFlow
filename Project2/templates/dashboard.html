@@ -1,0 +1,41 @@
+{% extends "index.html" %} {% block content %}
+<h2>Analytics Dashboard</h2>
+<div class="row g-3 my-2">
+  {% for name,value in stats.items() %}
+  <div class="col-6 col-lg">
+    <div class="card lift p-3">
+      <small class="text-muted">{{ name }}</small>
+      <h3 class="count" data-n="{{ value }}">{{ value }}</h3>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  {% for c in charts %}
+  <div class="{{ 'col-12' if c.type=='line' else 'col-lg-6' }}">
+    <div class="card p-3">
+      <h5>{{ c.title }}</h5>
+      <div style="height: 300px"><canvas id="c{{ loop.index0 }}"></canvas></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %} {% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  {{ charts|tojson }}.forEach((c, i) => new Chart(document.getElementById('c' + i), {
+    type: c.type,
+    data: {labels: c.labels, datasets: [{label: c.title, data: c.data, tension: .35,
+      backgroundColor: ['#f97316','#ef4444','#eab308','#22c55e','#6366f1'], borderColor: '#f97316'}]},
+    options: {maintainAspectRatio: false, animation: {duration: 1400}}
+  }));
+  document.querySelectorAll('.count').forEach(el => {
+    const n = +el.dataset.n; let start;
+    requestAnimationFrame(function step(t) {
+      start ??= t; const p = Math.min((t - start) / 1000, 1);
+      el.textContent = Math.round(n * p).toLocaleString('en-IN');
+      if (p < 1) requestAnimationFrame(step);
+    });
+  });
+</script>
+{% endblock %}

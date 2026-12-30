@@ -1,0 +1,15 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:600px">
+ <h3>{{ 'Edit' if editing else 'New' }} Order</h3>
+ <form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% for col,label,type,opts in fields %}
+  <label class="form-label mt-3">{{ label }}</label>
+  {% if opts %}<select class="form-select" name="{{ col }}" required><option value="">Choose...</option>
+   {% for v,l in opts %}<option value="{{ v }}" {{ 'selected' if vals.get(col)|string==v|string }}>{{ l }}</option>{% endfor %}</select>
+  {% else %}<input class="form-control" type="number" min="1" name="{{ col }}" value="{{ vals.get(col,1) }}" required>{% endif %}
+  {% endfor %}
+  <button class="btn btn-danger mt-4">Place Order</button> <a class="btn btn-link mt-4" href="{{ url_for('view',kind=kind) }}">Cancel</a>
+ </form>
+</div>
+{% endblock %}

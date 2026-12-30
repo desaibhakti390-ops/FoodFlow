@@ -1,0 +1,24 @@
+{% extends "index.html" %} {% block content %}
+<div class="card p-4 mx-auto" style="max-width: 600px">
+  <h3>{{ 'Edit' if editing else 'Add' }} Customer</h3>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}" />
+    {% for col,label,type in
+    [('name','Name','text'),('email','Email','email'),('phone','Phone','tel'),('city','City','text')]
+    %}
+    <label class="form-label mt-3">{{ label }}</label>
+    <input
+      class="form-control"
+      type="{{ type }}"
+      name="{{ col }}"
+      value="{{ vals.get(col,'') }}"
+      required
+    />
+    {% endfor %}
+    <button class="btn btn-danger mt-4">Save</button>
+    <a class="btn btn-link mt-4" href="{{ url_for('view',kind=kind) }}"
+      >Cancel</a
+    >
+  </form>
+</div>
+{% endblock %}

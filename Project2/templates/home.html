@@ -1,0 +1,22 @@
+{% extends "index.html" %} {% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4 fw-bold">Great food, managed beautifully</h1>
+  <p class="lead">Menu, customers and orders in one place.</p>
+  <a
+    class="btn btn-danger btn-lg"
+    href="{{ url_for('dashboard') if session.role else url_for('login') }}"
+    >Get Started</a
+  >
+</div>
+<div class="row g-3">
+  {% for f in foods %}
+  <div class="col-md-3">
+    <div class="card lift p-4 text-center">
+      <div class="fs-1">🍽️</div>
+      <h5>{{ f.name }}</h5>
+      <b class="text-danger">₹{{ f.price|int }}</b>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
